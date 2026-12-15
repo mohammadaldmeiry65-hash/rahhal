@@ -1,0 +1,19 @@
+{
+  "name": "Rahhal | رحّال · Travel the map of Palestine",
+  "short_name": "Rahhal رحّال",
+  "description": "A map game for children: travel with Rahhal between 24 cities of historic Palestine.",
+  "lang": "en",
+  "dir": "auto",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fafaf7",
+  "theme_color": "#007a3d",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,55 @@
+# Security and speed settings for Netlify or Cloudflare Pages (the same rules as .htaccess, which only Hostinger reads).
+# Both hosts switch to the secure https address on their own, so no redirect rule is needed here.
+
+# Only load code, fonts, images and sounds from this site; nobody may put the site inside a frame
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+# ADS SWITCH: once ads.js has a real publisher ID, replace the Content-Security-Policy line above with the ads policy written in index.html
+
+# Let browsers keep the heavy files (pictures, films, sounds) for 30 days, so return visits are instant.
+# Listed by folder or by name, because code files such as app.js sit beside them and must stay fresh.
+/assets/cities/*
+  Cache-Control: public, max-age=2592000
+/assets/films/*
+  Cache-Control: public, max-age=2592000
+/assets/icons/*
+  Cache-Control: public, max-age=2592000
+/assets/voice/*
+  Cache-Control: public, max-age=2592000
+/assets/hero-scrub.mp4
+  Cache-Control: public, max-age=2592000
+/assets/hero-frames/*
+  Cache-Control: public, max-age=2592000
+/assets/hero-poster.jpg
+  Cache-Control: public, max-age=2592000
+/assets/hero-ending.jpg
+  Cache-Control: public, max-age=2592000
+/assets/rahhal-walk.webp
+  Cache-Control: public, max-age=2592000
+/assets/rahhal-point.webp
+  Cache-Control: public, max-age=2592000
+/assets/rahhal-cheer.webp
+  Cache-Control: public, max-age=2592000
+/assets/rahhal-wave.webp
+  Cache-Control: public, max-age=2592000
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000
+
+# Pages and the offline helper must always be fresh, or updates would never reach phones
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/privacy.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
